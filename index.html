@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tugas Kalkulator - Tresa Agustian</title>
+    <style>
+      /* Desain UI Kalkulator */
+      body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        padding-top: 50px;
+      }
+      .calculator {
+        width: 300px;
+        border: 1px solid #ccc;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+      #display {
+        width: 100%;
+        height: 50px;
+        font-size: 20px;
+        text-align: right;
+        margin-bottom: 15px;
+        padding: 10px;
+        box-sizing: border-box;
+        border: 1px solid #bbb;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+      button {
+        height: 50px;
+        font-size: 18px;
+        cursor: pointer;
+        background: #f0f0f0;
+        border: 1px solid #999;
+        border-radius: 5px;
+      }
+      button:hover {
+        background: #e0e0e0;
+      }
+      .btn-clear {
+        grid-column: span 4;
+        margin-top: 10px;
+        background: #ffcccc;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="calculator">
+      <input type="text" id="display" readonly placeholder="0" />
+
+      <div class="grid">
+        <button onclick="inputAngka('7')">7</button>
+        <button onclick="inputAngka('8')">8</button>
+        <button onclick="inputAngka('9')">9</button>
+        <button onclick="setOperator('/')">/</button>
+
+        <button onclick="inputAngka('4')">4</button>
+        <button onclick="inputAngka('5')">5</button>
+        <button onclick="inputAngka('6')">6</button>
+        <button onclick="setOperator('*')">*</button>
+
+        <button onclick="inputAngka('1')">1</button>
+        <button onclick="inputAngka('2')">2</button>
+        <button onclick="inputAngka('3')">3</button>
+        <button onclick="setOperator('-')">-</button>
+
+        <button onclick="inputAngka('0')">0</button>
+        <button onclick="setOperator('%')">%</button>
+        <button onclick="eksekusiHitung()">=</button>
+        <button onclick="setOperator('+')">+</button>
+      </div>
+      <button class="btn-clear" onclick="hapusLayar()">C</button>
+    </div>
+
+    <script src="kalkulator.js"></script>
+  </body>
+</html>
